@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydroSense - Premium Hydration & Education</title>
+    <style>
+        :root {
+            /* Tema Warna: Deep Arctic & Crystal Glass */
+            --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --primary-dark: #0f172a; /* Slate gelap untuk teks utama */
+            --accent-core: #0284c7; /* Sky blue untuk elemen semi-gelap */
+            --accent-bright: #06b6d4; /* Cyan elektrik untuk indikator aktif */
+            --text-muted: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--primary-dark);
+            padding: 3rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            color: var(--primary-dark);
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #0f172a, #0284c7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Glassmorphic Premium Card */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px -10px rgba(15, 23, 42, 0.06);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px -10px rgba(2, 132, 199, 0.1);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        h2 {
+            margin-bottom: 1.8rem;
+            color: var(--primary-dark);
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        /* Interactive Tracker */
+        .tracker-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-circle {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: conic-gradient(var(--accent-bright) 0deg, #e2e8f0 0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            transition: background 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .progress-circle::before {
+            content: "";
+            position: absolute;
+            width: 186px;
+            height: 186px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .progress-text {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .progress-text span {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .progress-text small {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .btn {
+            flex: 1;
+            background: var(--primary-dark);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 16px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background: var(--accent-core);
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            color: var(--primary-dark);
+        }
+        .btn-secondary:hover {
+            background: rgba(15, 23, 42, 0.05);
+            border-color: var(--primary-dark);
+            box-shadow: none;
+        }
+
+        /* Calculator Form */
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 16px;
+            border: 1px solid #cbd5e1;
+            background: rgba(255,255,255,0.8);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent-core);
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+        }
+
+        /* Expanded Education Section */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+        }
+
+        .edu-item {
+            background: rgba(255,255,255,0.4);
+            border: 1px solid rgba(255,255,255,0.6);
+            padding: 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .edu-item:hover {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: var(--accent-core);
+        }
+
+        .edu-item h3 {
+            font-size: 1.15rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .edu-item .icon-toggle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            color: var(--accent-core);
+            transition: transform 0.3s;
+        }
+
+        .edu-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .edu-content p {
+            padding-top: 1rem;
+        }
+
+        .edu-content ul {
+            padding-left: 1.2rem;
+            padding-top: 0.5rem;
+        }
+
+        .edu-content li {
+            margin-bottom: 0.4rem;
+        }
+
+        .edu-item.active .icon-toggle {
+            transform: rotate(45deg);
+            color: var(--accent-bright);
+        }
+
+        .edu-item.active .edu-content {
+            max-height: 500px; /* Memberikan ruang ekstra untuk teks yang panjang */
+            transition: max-height 0.5s ease-in;
+        }
+
+        footer {
+            margin-top: 4rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>HydroSense</h1>
+        <p>Sistem Pemantau Hidrasi & Inteligensia Kesehatan Cairan</p>
+    </header>
+
+    <div class="container">
+        <!-- SEKSI TRACKER -->
+        <div class="card tracker-container">
+            <h2>Water Tracker</h2>
+            <div class="progress-circle" id="progressCircle">
+                <div class="progress-text">
+                    <span id="currentWater">0</span> / <span id="targetWater">2000</span><br><small>mililitat (ml)</small>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button class="btn" onclick="addWater(250)">+250 ml</button>
+                <button class="btn btn-secondary" onclick="resetTracker()">Reset</button>
+            </div>
+        </div>
+
+        <!-- SEKSI KALKULATOR -->
+        <div class="card">
+            <h2>Kalkulator Hidrasi Presisi</h2>
+            <div class="input-group">
+                <label for="weight">Berat Badan Aktif (kg)</label>
+                <input type="number" id="weight" placeholder="Masukkan berat badan Anda" oninput="calculateWater()">
+            </div>
+            <div style="font-size: 0.95rem; color: var(--text-muted);">
+                <p style="margin-bottom: 0.5rem;"><strong>Bagaimana rumus ini bekerja?</strong></p>
+                <p>Kebutuhan dasar biologis manusia adalah sekitar 30-35 ml air per kilogram berat badan. Algoritma ini menyesuaikan ambang batas cairan harian Anda secara langsung untuk memastikan efisiensi metabolisme seluler optimal.</p>
+            </div>
+        </div>
+
+        <!-- SEKSI EDUKASI MATERI PANJANG -->
+        <div class="card" style="grid-column: 1 / -1;">
+            <h2>Ensiklopedia Hidrasi: Memahami Dehidrasi Secara Klinis</h2>
+            <div class="edu-grid">
+                
+                <!-- MATERI 1 -->
+                <div class="edu-item" onclick="toggleEdu(this)">
+                    <h3>1. Patofisiologi & Definisi Dehidrasi <span class="icon-toggle">+</span></h3>
+                    <div class="edu-content">
+                        <p>Secara klinis, dehidrasi bukanlah sekadar rasa haus biasa, melainkan kondisi defisit air total di dalam tubuh yang mengganggu keseimbangan homeostasis. Tubuh manusia terdiri dari sekitar 60% air yang tersebar di dalam sel (intraseluler) dan di luar sel (ekstraseluler). Ketika ekskresi cairan melalui keringat, urin, respirasi, dan pencernaan melebihi asupan yang masuk, sel-sel tubuh akan mulai menyusut karena air ditarik keluar ke pembuluh darah demi mempertahankan tekanan darah basal.</p>
+                    </div>
+                </div>
+
+                <!-- MATERI 2 -->
+                <div class="edu-item" onclick="toggleEdu(this)">
+                    <h3>2. Klasifikasi dan Stadium Dehidrasi <span class="icon-toggle">+</span></h3>
+                    <div class="edu-content">
+                        <p>Dehidrasi dibagi menjadi tiga tingkatan utama berdasarkan persentase kehilangan berat tubuh akibat cairan:</p>
+                        <ul>
+                            <li><strong>Dehidrasi Ringan (Kehilangan < 5% cairan):</strong> Ditandai dengan mulut kering, penurunan elastisitas kulit (turgor), rasa haus yang konstan, dan penurunan volume urin.</li>
+                            <li><strong>Dehidrasi Sedang (Kehilangan 5% - 10% cairan):</strong> Denyut jantung meningkat (takikardia), mata mulai cekung, hipotensi ortostatik (pusing saat berdiri), dan tubuh terasa sangat lemas.</li>
+                            <li><strong>Dehidrasi Berat (Kehilangan > 10% cairan):</strong> Ini adalah kondisi darurat medis. Pasien dapat mengalami penurunan kesadaran (delirium), syok hipovolemik, kegagalan organ akut, hingga kematian jika tidak segera ditangani melalui infus intravena.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- MATERI 3 -->
+                <div class="edu-item" onclick="toggleEdu(this)">
+                    <h3>3. Dampak Kronis Kurang Air pada Organ Tubuh <span class="icon-toggle">+</span></h3>
+                    <div class="edu-content">
+                        <p>Mengabaikan asupan air dalam jangka panjang (dehidrasi kronis) dapat merusak fungsi organ secara permanen:</p>
+                        <ul>
+                            <li><strong>Ginjal:</strong> Memicu terbentuknya batu ginjal karena urin terlalu pekat, serta meningkatkan risiko gagal ginjal kronis akibat beban kerja filtrasi yang terlalu berat.</li>
+                            <li><strong>Otak dan Kognisi:</strong> Kekurangan cairan menurunkan volume otak sementara, yang berakibat langsung pada penurunan konsentrasi, hilangnya memori jangka pendek, sering migrain, dan kelelahan mental (brain fog).</li>
+                            <li><strong>Sistem Kardiovaskular:</strong> Darah menjadi lebih kental saat kekurangan air. Akibatnya, jantung harus bekerja ekstra keras untuk memompa darah, yang lambat laun memicu hipertensi dan beban stroke.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- MATERI 4 -->
+                <div class="edu-item" onclick="toggleEdu(this)">
+                    <h3>4. Panduan Hidrasi Berdasarkan Aktivitas dan Lingkungan <span class="icon-toggle">+</span></h3>
+                    <div class="edu-content">
+                        <p>Aturan baku "8 gelas sehari" tidak berlaku universal untuk semua orang. Kebutuhan air sangat bergantung pada faktor eksternal:</p>
+                        <ul>
+                            <li><strong>Faktor Suhu:</strong> Berada di lingkungan tropis atau ruangan ber-AC yang kering meningkatkan penguapan air dari kulit tanpa kita sadari (*insensible water loss*).</li>
+                            <li><strong>Aktivitas Fisik:</strong> Saat berolahraga, Anda direkomendasikan menambah 500-750 ml air ekstra untuk setiap 1 jam aktivitas fisik intensitas tinggi guna mengganti cairan yang hilang lewat keringat.</li>
+                            <li><strong>Konsumsi Kafein/Alkohol:</strong> Kopi dan alkohol bersifat diuretik (memicu produksi urin berlebih). Setiap mengonsumsi satu cangkir kopi, seimbangkan dengan minum satu gelas air putih ekstra.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 HydroSense Inteligence. Terenkripsi, Bersih, & Minimalis.
+    </footer>
+
+    <script>
+        let currentAmount = 0;
+        let targetAmount = 2000;
+
+        function calculateWater() {
+            const weight = document.getElementById('weight').value;
+            if (weight > 0) {
+                targetAmount = Math.round(weight * 33); // Menggunakan standar medis yang lebih presisi (~33ml/kg)
+                document.getElementById('targetWater').innerText = targetAmount;
+                updateProgress();
+            }
+        }
+
+        function addWater(amount) {
+            if (currentAmount < targetAmount) {
+                currentAmount += amount;
+                if (currentAmount > targetAmount) currentAmount = targetAmount;
+                document.getElementById('currentWater').innerText = currentAmount;
+                updateProgress();
+                
+                if(currentAmount === targetAmount) {
+                    alert("Target Hidrasi Tercapai! Homeostasis tubuh Anda berada dalam kondisi prima hari ini. 💧");
+                }
+            }
+        }
+
+        function resetTracker() {
+            currentAmount = 0;
+            document.getElementById('currentWater').innerText = currentAmount;
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const circle = document.getElementById('progressCircle');
+            const percentage = (currentAmount / targetAmount) * 360;
+            circle.style.background = `conic-gradient(var(--accent-bright) ${percentage}deg, #e2e8f0 ${percentage}deg)`;
+        }
+
+        function toggleEdu(element) {
+            // Menutup item lain yang sedang terbuka (Efek Akordion Tunggal yang Bersih)
+            const allItems = document.querySelectorAll('.edu-item');
+            allItems.forEach(item => {
+                if (item !== element) {
+                    item.classList.remove('active');
+                }
+            });
+
+            element.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
